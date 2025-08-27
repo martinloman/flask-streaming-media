@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flask Streaming Demo</title>
+    <script>
+    function updateAudio() {
+        var selected = document.getElementById('sound-select').value;
+        var audio = document.getElementById('audio-player');
+        audio.src = '/audio_stream?sound=' + encodeURIComponent(selected);
+        audio.load();
+    }
+
+    function updateVideo() {
+        var selected = document.getElementById('video-select').value;
+        var video = document.getElementById('video-player');
+        video.src = '/video_stream?video=' + encodeURIComponent(selected);
+        video.load();
+    }
+    </script>
+</head>
+<body>
+    <h2>Audio Streaming Demo</h2>
+    <label for="sound-select">Choose a sound:</label>
+    <select id="sound-select" onchange="updateAudio()">
+        {{ audio_options|safe }}
+    </select>
+    <br><br>
+    <audio id="audio-player" controls src="/audio_stream?sound={{ default_sound }}" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    <h2>Video Streaming Demo</h2>
+    <label for="video-select">Choose a video:</label>
+    <select id="video-select" onchange="updateVideo()">
+        {{ video_options|safe }}
+    </select>
+    <br><br>
+    <video id="video-player" controls width="640" src="/video_stream?video={{ default_video }}">
+        Your browser does not support the video element.
+    </video>
+</body>
+</html>
